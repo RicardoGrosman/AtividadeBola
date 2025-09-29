@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Loop de Animação com Várias Bolas</title>
+   <script src="animacao.js"></script>
+   <script src="bola.js"></script>
+   <style>
+      body {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         height: 100vh;
+         margin: 0;
+         background: #8188c4;
+      }
+      canvas {
+         border: 2px solid #4e4545;
+      }
+      #contador {
+         position: absolute;
+         top: 10px;
+         left: 10px;
+         color: rgb(7, 7, 7);
+         font-size: 20px;
+         font-family: Arial, sans-serif;
+      }
+   </style>
+</head>
+<body>
+   <div id="contador">Toques: 0</div>
+   <canvas id="canvas_animacao" width="800" height="500"></canvas>
+   <script>
+      var canvas = document.getElementById('canvas_animacao');
+      var context = canvas.getContext('2d');
+
+      var fundo = new Image();
+      fundo.src = 'ball3.png';
+
+      Animacao.prototype.limparTela = function() {
+         context.drawImage(fundo, 0, 0, canvas.width, canvas.height);
+      };
+
+      var contadorToques = 0;
+      function atualizarContador() {
+         document.getElementById('contador').textContent = "Toques: " + contadorToques;
+      }
+
+      var bolas = [];
+
+      var b1 = new Bola(context, 100, 200, 20, -10, 'red', 20);
+      var b2 = new Bola(context, 200, 100, -10, 20, 'blue', 30);
+      var b3 = new Bola(context, 250, 250, 15, -15, 'green', 25);
+      var b4 = new Bola(context, 300, 150, -20, 12, 'yellow', 15);
+      var b5 = new Bola(context, 400, 300, 8, -18, 'purple', 35);
+
+      bolas.push(b1, b2, b3, b4, b5);
+
+      var animacao = new Animacao(context);
+      bolas.forEach(b => animacao.novoSprite(b));
+
+      animacao.ligar();
+   </script>
+</body>
+</html>
